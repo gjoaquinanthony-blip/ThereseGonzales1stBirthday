@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Therese's 1st Birthday — RSVP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h1>Therese Clementine A. Gonzales — 1st Birthday</h1>
+      <p class="meta">November 8, 2025 · 1:00–3:00 PM · M. Concepcion Ave, corner R. Jabson St., Pasig</p>
+    </header>
+
+    <section class="rsvp">
+      <h2>RSVP</h2>
+      <form id="rsvpForm">
+        <label>
+          Name
+          <input type="text" id="name" required placeholder="Your full name">
+        </label>
+
+        <label class="inline">
+          Can Attend?
+          <div class="radio-row">
+            <label><input type="radio" name="attend" value="Yes" checked> Yes</label>
+            <label><input type="radio" name="attend" value="No"> No</label>
+          </div>
+        </label>
+
+        <label>
+          Number of Guests
+          <input type="number" id="guests" min="0" value="0">
+        </label>
+
+        <label>
+          Message (optional)
+          <textarea id="message" placeholder="Any note for the host"></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Send RSVP</button>
+        </div>
+
+        <p class="hint">All responses are kept — previous entries are never erased.</p>
+      </form>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section class="tracker">
+      <h2>Attendance Tracker</h2>
+      <div id="summary" class="summary">Loading...</div>
+      <table id="entriesTable" class="entries">
+        <thead><tr><th>Name</th><th>Attend</th><th>Guests</th><th>Message</th><th>Time</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p class="small">Design: pink balloons 🎈 · Built for Therese's 1st Birthday</p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

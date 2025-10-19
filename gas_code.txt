@@ -1,0 +1,40 @@
+// Google Apps Script code — linked to your sheet ID
+const SPREADSHEET_ID = '12UdUh2Jub7LOQWMRQvHdXDGkcIopiUm_1fctaijFjLo';
+const SHEET_NAME = 'RSVP';
+
+function doGet(e){
+  var action = e.parameter.action || '';
+  if (action === 'get'){
+    try {
+      var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      var sh = ss.getSheetByName(SHEET_NAME);
+      if (!sh) return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
+      var values = sh.getDataRange().getValues();
+      var rows = [];
+      for (var i=1;i<values.length;i++){
+        var r = values[i];
+        rows.push({name: r[0], attend: r[1], guests: r[2], message: r[3], timestamp: r[4]});
+      }
+      return ContentService.createTextOutput(JSON.stringify(rows)).setMimeType(ContentService.MimeType.JSON);
+    } catch(err){
+      return ContentService.createTextOutput(JSON.stringify({error: err.message})).setMimeType(ContentService.MimeType.JSON);
+    }
+  } else {
+    return ContentService.createTextOutput('Therese RSVP Web App is running');
+  }
+}
+
+function doPost(e){
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (sh.getLastRow() === 0){
+      sh.appendRow(['Name','Attend','Guests','Message','Timestamp']);
+    }
+    sh.appendRow([data.name, data.attend, data.guests, data.message, new Date()]);
+    return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
+  } catch(err){
+    return ContentService.createTextOutput(JSON.stringify({error: err.message})).setMimeType(ContentService.MimeType.JSON);
+  }
+}

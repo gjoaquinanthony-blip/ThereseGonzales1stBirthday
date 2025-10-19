@@ -1,0 +1,81 @@
+/* Pink balloons theme */
+:root{
+  --bg:#fff0f6;
+  --card:#fff;
+  --accent:#ffb6d5;
+  --text:#333;
+  --muted:#666;
+  --shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --radius:16px;
+}
+
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+body{
+  margin:0;
+  min-height:100vh;
+  background: radial-gradient(circle at 10% 10%, #ffeef6, transparent 30%),
+              radial-gradient(circle at 90% 90%, #fff0f6, transparent 30%),
+              var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color:var(--text);
+}
+
+.card{
+  width:100%;
+  max-width:900px;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* balloon decorations */
+.card::before, .card::after{
+  content:'';
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  opacity:0.18;
+  transform:rotate(-10deg);
+}
+.card::before{background:linear-gradient(135deg,#ffd1e8,#ff9fc1); top:-60px; right:-80px;}
+.card::after{background:linear-gradient(135deg,#ffe1f2,#ffc9e6); bottom:-60px; left:-80px;}
+
+header h1{margin:0 0 6px 0;font-size:22px}
+.meta{margin:0;color:var(--muted);font-size:13px}
+
+.rsvp, .tracker{margin-top:18px}
+.rsvp h2, .tracker h2{margin:0 0 12px 0;font-size:18px}
+
+label{display:block;margin-bottom:10px;font-size:14px}
+label.inline{margin-top:6px}
+input[type="text"], input[type="number"], textarea{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid #ffd6e6;background:#fff;
+  outline:none;font-size:14px;
+}
+textarea{min-height:64px;resize:vertical}
+
+.radio-row{display:flex;gap:12px;margin-top:6px}
+.actions{margin-top:10px}
+button{
+  background:linear-gradient(180deg,#ff8fc2,#ff6aa8);
+  color:white;padding:10px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600;
+  box-shadow:0 6px 18px rgba(255,105,180,0.12);
+}
+button:active{transform:translateY(1px)}
+
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+.status{margin-top:10px;font-size:14px}
+
+.summary{font-weight:700;margin-bottom:8px}
+.entries{width:100%;border-collapse:collapse}
+.entries th, .entries td{padding:8px;border-bottom:1px solid #f6d6e6;text-align:left;font-size:14px}
+.entries tbody tr:nth-child(even){background:#fff7fb}
+.small{font-size:12px;color:var(--muted);margin-top:12px}
